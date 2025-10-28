@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Lemon Slice – Home</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <!-- Shared nav – mark current page active -->
+  <nav class="site-nav" aria-label="Primary">
+    <a href="index.html" class="nav-link active" aria-current="page">Lemon Slice</a>
+    <a href="jar.html" class="nav-link">Memory Jar</a>
+    <a href="about.html" class="nav-link">About</a>
+  </nav>
+
+  <!-- ======= MAIN PAGE HTML======= -->
+  <div class="title" id="title">
+    <h1>A Moment, Preserved</h1>
+    <p class="instruction">Drag the blade across to capture time</p>
+  </div>
+  
+  <div class="overlay" id="overlay"></div>
+  
+  <div class="poetry" id="poetry">
+    <p>Fresh and fragrant,<br>the memory begins</p>
+  </div>
+  
+  <!-- Ambient particles -->
+  <div class="ambient-particle" style="left: 10%; top: 20%; animation-delay: 0s;"></div>
+  <div class="ambient-particle" style="left: 80%; top: 30%; animation-delay: 2s;"></div>
+  <div class="ambient-particle" style="left: 20%; top: 70%; animation-delay: 4s;"></div>
+  <div class="ambient-particle" style="left: 90%; top: 60%; animation-delay: 6s;"></div>
+  <div class="ambient-particle" style="left: 50%; top: 15%; animation-delay: 1s;"></div>
+  <div class="ambient-particle" style="left: 40%; top: 85%; animation-delay: 5s;"></div>
+  
+  <div class="game-container" id="gameContainer">
+    <!-- Whole Lemon -->
+    <div class="lemon-whole" id="lemonWhole">
+      <svg viewBox="0 0 280 320" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="lemonGradient" cx="40%" cy="30%">
+            <stop offset="0%" style="stop-color:#FFF9C4;stop-opacity:1" />
+            <stop offset="40%" style="stop-color:#FFF176;stop-opacity:1" />
+            <stop offset="70%" style="stop-color:#FFEB3B;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#F9A825;stop-opacity:1" />
+          </radialGradient>
+          <radialGradient id="lemonHighlight" cx="30%" cy="25%">
+            <stop offset="0%" style="stop-color:#FFFDE7;stop-opacity:0.9" />
+            <stop offset="60%" style="stop-color:#FFF9C4;stop-opacity:0.3" />
+            <stop offset="100%" style="stop-color:#FFF176;stop-opacity:0" />
+          </radialGradient>
+        </defs>
+        
+        <ellipse cx="140" cy="280" rx="90" ry="18" fill="rgba(139, 105, 20, 0.15)" />
+        <ellipse cx="140" cy="160" rx="62" ry="105" fill="url(#lemonGradient)" />
+        <ellipse cx="125" cy="130" rx="32" ry="50" fill="url(#lemonHighlight)" />
+        
+        <circle cx="95" cy="140" r="2.5" fill="#F9A825" opacity="0.35" />
+        <circle cx="170" cy="160" r="2" fill="#F9A825" opacity="0.35" />
+        <circle cx="120" cy="185" r="2" fill="#F9A825" opacity="0.35" />
+        <circle cx="160" cy="125" r="1.8" fill="#F9A825" opacity="0.35" />
+        <circle cx="110" cy="165" r="2.2" fill="#F9A825" opacity="0.35" />
+        <circle cx="150" cy="195" r="2.5" fill="#F9A825" opacity="0.35" />
+        <circle cx="135" cy="110" r="1.5" fill="#F9A825" opacity="0.35" />
+        <circle cx="155" cy="220" r="2" fill="#F9A825" opacity="0.35" />
+      </svg>
+    </div>
+  
+    <!-- Left/Top Half (dynamically clipped) -->
+    <div class="lemon-half" id="lemonHalf1">
+      <svg viewBox="0 0 280 320" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="half1Gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#F4A21D;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#FFEB3B;stop-opacity:1" />
+          </linearGradient>
+          <clipPath id="clip1">
+            <rect id="clipRect1" x="0" y="0" width="140" height="320" />
+          </clipPath>
+        </defs>
+        <g clip-path="url(#clip1)">
+          <ellipse cx="140" cy="160" rx="62" ry="105" fill="url(#half1Gradient)" />
+        </g>
+      </svg>
+    </div>
+  
+    <!-- Right/Bottom Half (dynamically clipped) -->
+    <div class="lemon-half" id="lemonHalf2">
+      <svg viewBox="0 0 280 320" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="half2Gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#FFEB3B;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#F4A21D;stop-opacity:1" />
+          </linearGradient>
+          <clipPath id="clip2">
+            <rect id="clipRect2" x="140" y="0" width="140" height="320" />
+          </clipPath>
+        </defs>
+        <g clip-path="url(#clip2)">
+          <ellipse cx="140" cy="160" rx="62" ry="105" fill="url(#half2Gradient)" />
+        </g>
+      </svg>
+    </div>
+  
+    <!-- Cut Line Visualization -->
+    <div class="cut-line-visual" id="cutLineVisual">
+      <svg viewBox="0 0 280 320" xmlns="http://www.w3.org/2000/svg">
+        <line id="cutLineDisplay" x1="0" y1="0" x2="280" y2="0" 
+              stroke="#FFF9C4" stroke-width="3" opacity="0.9"
+              filter="drop-shadow(0 0 8px rgba(255, 235, 59, 0.8))"/>
+      </svg>
+    </div>
+  
+    <!-- Cross Section -->
+    <div class="lemon-cross-section" id="lemonCrossSection">
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="crossGradient" cx="50%" cy="50%">
+            <stop offset="0%" style="stop-color:#FFFDE7;stop-opacity:1" />
+            <stop offset="40%" style="stop-color:#FFF9C4;stop-opacity:1" />
+            <stop offset="75%" style="stop-color:#FFEB3B;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#FDD835;stop-opacity:1" />
+          </radialGradient>
+          <filter id="softGlow">
+            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+            <feMerge>
+              <feMergeNode in="coloredBlur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+        
+        <circle cx="200" cy="200" r="175" fill="#FDD835" opacity="0.95"/>
+        <circle cx="200" cy="200" r="162" fill="#FFFDE7" />
+        <circle cx="200" cy="200" r="142" fill="url(#crossGradient)" filter="url(#softGlow)"/>
+        
+        <g opacity="0.65">
+          <path d="M 200 200 L 200 62 A 138 138 0 0 1 285 105 Z" fill="#FFEB3B" stroke="#F9A825" stroke-width="1.5"/>
+          <path d="M 200 200 L 285 105 A 138 138 0 0 1 325 200 Z" fill="#FFF176" stroke="#F9A825" stroke-width="1.5"/>
+          <path d="M 200 200 L 325 200 A 138 138 0 0 1 285 295 Z" fill="#FFEB3B" stroke="#F9A825" stroke-width="1.5"/>
+          <path d="M 200 200 L 285 295 A 138 138 0 0 1 200 338 Z" fill="#FFF176" stroke="#F9A825" stroke-width="1.5"/>
+          <path d="M 200 200 L 200 338 A 138 138 0 0 1 115 295 Z" fill="#FFEB3B" stroke="#F9A825" stroke-width="1.5"/>
+          <path d="M 200 200 L 115 295 A 138 138 0 0 1 75 200 Z" fill="#FFF176" stroke="#F9A825" stroke-width="1.5"/>
+          <path d="M 200 200 L 75 200 A 138 138 0 0 1 115 105 Z" fill="#FFEB3B" stroke="#F9A825" stroke-width="1.5"/>
+          <path d="M 200 200 L 115 105 A 138 138 0 0 1 200 62 Z" fill="#FFF176" stroke="#F9A825" stroke-width="1.5"/>
+        </g>
+        
+        <g id="vesicles" opacity="0.7">
+          <circle cx="200" cy="130" r="7" fill="#FFF9C4"/>
+          <circle cx="235" cy="155" r="6" fill="#FFF9C4"/>
+          <circle cx="165" cy="155" r="6" fill="#FFF9C4"/>
+          <circle cx="255" cy="200" r="7" fill="#FFF9C4"/>
+          <circle cx="145" cy="200" r="7" fill="#FFF9C4"/>
+          <circle cx="235" cy="245" r="6" fill="#FFF9C4"/>
+          <circle cx="165" cy="245" r="6" fill="#FFF9C4"/>
+          <circle cx="200" cy="270" r="7" fill="#FFF9C4"/>
+          <circle cx="218" cy="190" r="5" fill="#FFF9C4"/>
+          <circle cx="182" cy="210" r="5" fill="#FFF9C4"/>
+          <circle cx="200" cy="225" r="5" fill="#FFF9C4"/>
+          <circle cx="200" cy="175" r="5" fill="#FFF9C4"/>
+        </g>
+        
+        <g opacity="0.3">
+          <line x1="200" y1="200" x2="200" y2="62" stroke="#F9A825" stroke-width="1.5"/>
+          <line x1="200" y1="200" x2="285" y2="105" stroke="#F9A825" stroke-width="1.5"/>
+          <line x1="200" y1="200" x2="325" y2="200" stroke="#F9A825" stroke-width="1.5"/>
+          <line x1="200" y1="200" x2="285" y2="295" stroke="#F9A825" stroke-width="1.5"/>
+          <line x1="200" y1="200" x2="200" y2="338" stroke="#F9A825" stroke-width="1.5"/>
+          <line x1="200" y1="200" x2="115" y2="295" stroke="#F9A825" stroke-width="1.5"/>
+          <line x1="200" y1="200" x2="75" y2="200" stroke="#F9A825" stroke-width="1.5"/>
+          <line x1="200" y1="200" x2="115" y2="105" stroke="#F9A825" stroke-width="1.5"/>
+        </g>
+        
+        <circle cx="200" cy="200" r="10" fill="#FFFDE7" opacity="0.9"/>
+      </svg>
+    </div>
+  
+    <!-- Knife -->
+    <div class="knife" id="knife">
+      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bladeShine" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#D0D0D0;stop-opacity:1" />
+            <stop offset="45%" style="stop-color:#FFFFFF;stop-opacity:1" />
+            <stop offset="55%" style="stop-color:#FFFFFF;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#B8B8B8;stop-opacity:1" />
+          </linearGradient>
+          <linearGradient id="handleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#3A3A3A;stop-opacity:1" />
+            <stop offset="50%" style="stop-color:#4F4F4F;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#3A3A3A;stop-opacity:1" />
+          </linearGradient>
+        </defs>
+        <path d="M 8 60 L 85 60 L 82 56 L 8 56 Z" fill="url(#bladeShine)" stroke="#888" stroke-width="0.5"/>
+        <rect x="85" y="52" width="30" height="16" rx="2" fill="url(#handleGrad)" />
+        <rect x="88" y="55" width="24" height="10" rx="1.5" fill="#5A5A5A" />
+        <circle cx="97" cy="60" r="2" fill="#6A6A6A" opacity="0.5"/>
+        <circle cx="105" cy="60" r="2" fill="#6A6A6A" opacity="0.5"/>
+      </svg>
+    </div>
+  
+    <!-- Slice Trail -->
+    <svg class="slice-trail" id="sliceTrail" width="100%" height="100%">
+      <path class="slice-line" id="slicePath" d="" />
+    </svg>
+  </div>
+  
+  <button class="reset-btn" id="resetBtn">Slice Again</button> 
+  
+  <!-- Start of main-page HTML snippet -->
+  <div class="title" id="title">
+    <h1>A Moment, Preserved</h1>
+    <p class="instruction">Drag the blade across to capture time</p>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <div class="poetry" id="poetry">
+    <p>Fresh and fragrant,<br>the memory begins</p>
+  </div>
+
+  <!-- Ambient particles -->
+
+  <div class="game-container" id="gameContainer">
+    <!-- keep existing whole lemon, halves, cross-section, knife, slice trail exactly-->
+  </div>
+
+  <button class="reset-btn" id="resetBtn">Slice Again</button>
+  <!-- ADD THIS NEW BUTTON for the assignment flow -->
+  <button class="write-btn" id="writeBtn">Write Memory</button>
+  <!-- ======= END OF MAIN-PAGE HTML ======= -->
+
+  <!-- ======= MAIN PAGE JS ======= -->
+  <script>
+    const knife = document.getElementById('knife');
+    const lemonWhole = document.getElementById('lemonWhole');
+    const lemonHalf1 = document.getElementById('lemonHalf1');
+    const lemonHalf2 = document.getElementById('lemonHalf2');
+    const cutLineVisual = document.getElementById('cutLineVisual');
+    const cutLineDisplay = document.getElementById('cutLineDisplay');
+    const clipRect1 = document.getElementById('clipRect1');
+    const clipRect2 = document.getElementById('clipRect2');
+    const lemonCrossSection = document.getElementById('lemonCrossSection');
+    const gameContainer = document.getElementById('gameContainer');
+    const overlay = document.getElementById('overlay');
+    const resetBtn = document.getElementById('resetBtn');
+    const title = document.getElementById('title');
+    const poetry = document.getElementById('poetry');
+    const sliceTrail = document.getElementById('sliceTrail');
+    const slicePath = document.getElementById('slicePath');
+    const body = document.body;
+
+    let isSlicing = false;
+    let hasSliced = false;
+    let slicePoints = [];
+    let lemonRect = null;
+    let sliceAngle = 0;
+
+    function updateKnifePosition(e) {
+    const x = e.clientX;
+    const y = e.clientY;
+    knife.style.left = (x - 60) + 'px';
+    knife.style.top = (y - 60) + 'px';
+    }
+
+    function checkLemonHit(x, y) {
+    if (!lemonRect) return false;
+    return x >= lemonRect.left && x <= lemonRect.right && y >= lemonRect.top && y <= lemonRect.bottom;
+    }
+
+    function startSlice(e) {
+    if (hasSliced) return;
+    lemonRect = lemonWhole.getBoundingClientRect();
+    const x = e.clientX;
+    const y = e.clientY;
+    
+    if (checkLemonHit(x, y)) {
+        isSlicing = true;
+        knife.classList.add('slicing');
+        slicePoints = [{x, y}];
+    }
+    }
+
+    function continueSlice(e) {
+    if (!isSlicing || hasSliced) return;
+    const x = e.clientX;
+    const y = e.clientY;
+    slicePoints.push({x, y});
+    
+    if (slicePoints.length > 1) {
+        let pathData = `M ${slicePoints[0].x} ${slicePoints[0].y}`;
+        for (let i = 1; i < slicePoints.length; i++) {
+        pathData += ` L ${slicePoints[i].x} ${slicePoints[i].y}`;
+        }
+        slicePath.setAttribute('d', pathData);
+    }
+    }
+
+    function endSlice(e) {
+    if (!isSlicing || hasSliced) return;
+    const x = e.clientX;
+    const y = e.clientY;
+    
+    if (slicePoints.length >= 3) {
+        let hitLemon = false;
+        for (let point of slicePoints) {
+        if (checkLemonHit(point.x, point.y)) {
+            hitLemon = true;
+            break;
+        }
+        }
+        
+        if (hitLemon) {
+        const firstPoint = slicePoints[0];
+        const lastPoint = slicePoints[slicePoints.length - 1];
+        const deltaX = lastPoint.x - firstPoint.x;
+        const deltaY = lastPoint.y - firstPoint.y;
+        sliceAngle = Math.atan2(deltaY, deltaX);
+        performSlice(x, y);
+        }
+    }
+    
+    isSlicing = false;
+    knife.classList.remove('slicing');
+    slicePoints = [];
+    slicePath.setAttribute('d', '');
+    }
+
+    function performSlice(endX, endY) {
+    hasSliced = true;
+    title.classList.add('hidden');
+    body.classList.add('sliced');
+    
+    createJuiceBurst();
+    
+    const lemonRect = lemonWhole.getBoundingClientRect();
+    const lemonCenterX = lemonRect.left + lemonRect.width / 2;
+    const lemonCenterY = lemonRect.top + lemonRect.height / 2;
+    
+    const lineLength = 400;
+    const lineStartX = lemonCenterX - Math.cos(sliceAngle) * lineLength;
+    const lineStartY = lemonCenterY - Math.sin(sliceAngle) * lineLength;
+    const lineEndX = lemonCenterX + Math.cos(sliceAngle) * lineLength;
+    const lineEndY = lemonCenterY + Math.sin(sliceAngle) * lineLength;
+    
+    const localStartX = (lineStartX - lemonRect.left) * (280 / lemonRect.width);
+    const localStartY = (lineStartY - lemonRect.top) * (320 / lemonRect.height);
+    const localEndX = (lineEndX - lemonRect.left) * (280 / lemonRect.width);
+    const localEndY = (lineEndY - lemonRect.top) * (320 / lemonRect.height);
+    
+    cutLineDisplay.setAttribute('x1', localStartX);
+    cutLineDisplay.setAttribute('y1', localStartY);
+    cutLineDisplay.setAttribute('x2', localEndX);
+    cutLineDisplay.setAttribute('y2', localEndY);
+    
+    const sliceDegrees = sliceAngle * 180 / Math.PI;
+    const perpAngle = sliceAngle + Math.PI / 2;
+    const splitDistance = 150;
+    
+    const moveX1 = Math.cos(perpAngle) * splitDistance;
+    const moveY1 = Math.sin(perpAngle) * splitDistance;
+    const moveX2 = -moveX1;
+    const moveY2 = -moveY1;
+    
+    setTimeout(() => {
+        lemonWhole.classList.add('sliced');
+        cutLineVisual.classList.add('visible');
+        
+        lemonHalf1.classList.add('animated');
+        lemonHalf2.classList.add('animated');
+        
+        const centerX = 140;
+        const centerY = 160;
+        
+        if (Math.abs(sliceDegrees) < 45 || Math.abs(sliceDegrees) > 135) {
+        const splitY = centerY - Math.tan(sliceAngle) * 0;
+        clipRect1.setAttribute('x', '0');
+        clipRect1.setAttribute('y', '0');
+        clipRect1.setAttribute('width', '280');
+        clipRect1.setAttribute('height', splitY);
+        
+        clipRect2.setAttribute('x', '0');
+        clipRect2.setAttribute('y', splitY);
+        clipRect2.setAttribute('width', '280');
+        clipRect2.setAttribute('height', 320 - splitY);
+        } else {
+        const splitX = centerX + Math.tan(Math.PI / 2 - sliceAngle) * 0;
+        clipRect1.setAttribute('x', '0');
+        clipRect1.setAttribute('y', '0');
+        clipRect1.setAttribute('width', splitX);
+        clipRect1.setAttribute('height', '320');
+        
+        clipRect2.setAttribute('x', splitX);
+        clipRect2.setAttribute('y', '0');
+        clipRect2.setAttribute('width', 280 - splitX);
+        clipRect2.setAttribute('height', '320');
+        }
+        
+        lemonHalf1.animate([
+        { transform: 'translate(0, 0) rotate(0deg)', opacity: 1 },
+        { transform: `translate(${moveX1}px, ${moveY1 + 90}px) rotate(${sliceDegrees - 25}deg
+    )`, opacity: 0 }
+        ], {
+        duration: 1100,
+        easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        fill: 'forwards'
+        });
+        
+        lemonHalf2.animate([
+        { transform: 'translate(0, 0) rotate(0deg)', opacity: 1 },
+        { transform: `translate(${moveX2}px, ${moveY2 + 90}px) rotate(${sliceDegrees + 25}deg)`, opacity: 0 }
+        ], {
+        duration: 1100,
+        easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        fill: 'forwards'
+        });
+    }, 180);
+    
+    setTimeout(() => {
+        overlay.classList.add('active');
+    }, 1000);
+    
+    setTimeout(() => {
+        lemonCrossSection.classList.add('revealed');
+    }, 1300);
+    
+    setTimeout(() => {
+        poetry.classList.add('visible');
+    }, 3500);
+    
+    setTimeout(() => {
+        resetBtn.classList.add('visible');
+    }, 4500);
+    }
+
+    function createJuiceBurst() {
+    const rect = lemonWhole.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    
+    for (let i = 0; i < 35; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'juice-particle';
+        
+        const angle = (Math.PI * 2 * i) / 35;
+        const velocity = 90 + Math.random() * 140;
+        const size = 6 + Math.random() * 10;
+        
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        particle.style.left = centerX + 'px';
+        particle.style.top = centerY + 'px';
+        particle.style.background = `radial-gradient(circle, ${['#FFD700', '#FFEB3B', '#FFA500'][Math.floor(Math.random() * 3)]}, transparent)`;
+        
+        gameContainer.appendChild(particle);
+        
+        const endX = centerX + Math.cos(angle) * velocity;
+        const endY = centerY + Math.sin(angle) * velocity;
+        const duration = 600 + Math.random() * 500;
+        
+        particle.animate([
+        { transform: 'translate(0, 0) scale(1)', opacity: 0.9 },
+        { transform: `translate(${endX - centerX}px, ${endY - centerY}px) scale(0)`, opacity: 0 }
+        ], {
+        duration: duration,
+        easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+        }).onfinish = () => particle.remove();
+    }
+    }
+
+    function reset() {
+    hasSliced = false;
+    isSlicing = false;
+    slicePoints = [];
+    sliceAngle = 0;
+    
+    lemonWhole.classList.remove('sliced');
+    lemonHalf1.classList.remove('animated');
+    lemonHalf2.classList.remove('animated');
+    cutLineVisual.classList.remove('visible');
+    
+    lemonHalf1.style.transform = '';
+    lemonHalf1.style.opacity = '';
+    lemonHalf2.style.transform = '';
+    lemonHalf2.style.opacity = '';
+    
+    clipRect1.setAttribute('x', '0');
+    clipRect1.setAttribute('y', '0');
+    clipRect1.setAttribute('width', '140');
+    clipRect1.setAttribute('height', '320');
+    
+    clipRect2.setAttribute('x', '140');
+    clipRect2.setAttribute('y', '0');
+    clipRect2.setAttribute('width', '140');
+    clipRect2.setAttribute('height', '320');
+    
+    lemonCrossSection.classList.remove('revealed');
+    overlay.classList.remove('active');
+    resetBtn.classList.remove('visible');
+    title.classList.remove('hidden');
+    poetry.classList.remove('visible');
+    body.classList.remove('sliced');
+    slicePath.setAttribute('d', '');
+    
+    lemonCrossSection.style.animation = 'none';
+    setTimeout(() => {
+        lemonCrossSection.style.animation = '';
+    }, 10);
+    }
+
+    document.addEventListener('mousemove', updateKnifePosition);
+    document.addEventListener('mousedown', startSlice);
+    document.addEventListener('mousemove', continueSlice);
+    document.addEventListener('mouseup', endSlice);
+    resetBtn.addEventListener('click', reset);
+
+    knife.style.left = '50%';
+    knife.style.top = '20%';
+  </script>
+
+  <!-- "Write Memory" step -->
+  <script>
+    const writeBtn = document.getElementById('writeBtn');
+
+    // Show the Write button after existing reveal sequence.
+    // You already show reset at 4500ms; we show this at 4700ms:
+    setTimeout(() => { writeBtn?.classList.add('visible'); }, 4700);
+
+    writeBtn?.addEventListener('click', () => {
+      // Optionally store angle / flags for transition
+      localStorage.setItem('lemon.pendingTransition', '1');
+      localStorage.setItem('lemon.sliceAngle', String(window.sliceAngle ?? 0));
+      // Go to compose page
+      window.location.href = 'compose.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>LemonMemo – Memory Jar</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="index.html" class="nav-link">Lemon Slice</a>
+    <a href="jar.html" class="nav-link active" aria-current="page">Memory Jar</a>
+    <a href="about.html" class="nav-link">About</a>
+  </nav>
+
+  <!-- ======= PASTE YOUR EXISTING JAR PAGE HTML INSIDE MAIN ======= -->
+  <main class="main-content container">
+    <!-- Keep your header, search, filters, memory-count, and memory-grid markup.
+         Example: (You can keep your existing structure exactly) -->
+
+    <!-- Header Section -->
+    <header class="main-header">
+      <div class="header-container">
+        <div class="header-top">
+          <h1 class="app-title">🍋 Memory Jar</h1>
+          <button class="back-btn" onclick="location.href='index.html'">← Back to Lemon</button>
+        </div>
+        <nav class="controls">
+          <input type="text" class="search-bar" placeholder="Search memories..." aria-label="Search memories">
+          <button class="filter-btn" aria-label="Filter by date">📅 Date</button>
+          <button class="filter-btn" aria-label="Filter by person">👤 Person</button>
+          <button class="filter-btn" aria-label="Filter by location">📍 Location</button>
+          <button class="settings-btn" aria-label="Settings">⚙️ Settings</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Memory Count -->
+    <section class="memory-count">
+      <p><strong>12 memories preserved</strong> • Oldest: 6 months ago</p>
+    </section>
+
+    <!-- Memory Grid -->
+    <section class="memory-grid">
+      <!-- Fresh Memory (3 days old) -->
+      <article class="lemon-slice-container">
+        <div class="lemon-circle lemon-fresh-3days">
+            <svg class="lemon-svg" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="48" fill="#FFEB3B" opacity="0.3"/>
+                <circle cx="50" cy="50" r="40" fill="#FFF59D" opacity="0.4"/>
+                <circle cx="50" cy="50" r="32" fill="#FFFDE7" opacity="0.5"/>
+                <circle cx="50" cy="50" r="24" fill="#FFFDE7" opacity="0.6"/>
+                <line x1="50" y1="50" x2="50" y2="2" stroke="#FDD835" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="88" y2="25" stroke="#FDD835" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="88" y2="75" stroke="#FDD835" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="50" y2="98" stroke="#FDD835" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="12" y2="75" stroke="#FDD835" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="12" y2="25" stroke="#FDD835" stroke-width="1.5" opacity="0.6"/>
+            </svg>
+            <div class="lemon-content">
+                <time class="date-stamp" datetime="2025-10-17">OCT 17</time>
+                <div class="memory-tags">Coffee Shop<br>Maya</div>
+                <p class="memory-preview">"She laughed so hard coffee came out..."</p>
+            </div>
+        </div>
+    </article>
+
+    <!-- 2 weeks old -->
+    <article class="lemon-slice-container">
+        <div class="lemon-circle lemon-2weeks">
+            <svg class="lemon-svg" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="48" fill="#FDD835" opacity="0.3"/>
+                <circle cx="50" cy="50" r="40" fill="#FFF59D" opacity="0.35"/>
+                <circle cx="50" cy="50" r="32" fill="#FFFDE7" opacity="0.45"/>
+                <circle cx="50" cy="50" r="24" fill="#FFFDE7" opacity="0.55"/>
+                <line x1="50" y1="50" x2="50" y2="2" stroke="#FBC02D" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="88" y2="25" stroke="#FBC02D" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="88" y2="75" stroke="#FBC02D" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="50" y2="98" stroke="#FBC02D" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="12" y2="75" stroke="#FBC02D" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="12" y2="25" stroke="#FBC02D" stroke-width="1.5" opacity="0.6"/>
+            </svg>
+            <div class="lemon-content">
+                <time class="date-stamp" datetime="2025-10-06">OCT 06</time>
+                <div class="memory-tags">Park<br>Solo</div>
+                <p class="memory-preview">"Watched the sunset alone, felt peaceful..."</p>
+            </div>
+        </div>
+    </article>
+
+    <!-- 1 month old -->
+    <article class="lemon-slice-container">
+        <div class="lemon-circle lemon-1month">
+            <svg class="lemon-svg" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="48" fill="#FBC02D" opacity="0.3"/>
+                <circle cx="50" cy="50" r="40" fill="#FFF59D" opacity="0.3"/>
+                <circle cx="50" cy="50" r="32" fill="#FFFDE7" opacity="0.4"/>
+                <circle cx="50" cy="50" r="24" fill="#FFFDE7" opacity="0.5"/>
+                <line x1="50" y1="50" x2="50" y2="2" stroke="#F9A825" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="88" y2="25" stroke="#F9A825" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="88" y2="75" stroke="#F9A825" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="50" y2="98" stroke="#F9A825" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="12" y2="75" stroke="#F9A825" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="12" y2="25" stroke="#F9A825" stroke-width="1.5" opacity="0.6"/>
+            </svg>
+            <div class="lemon-content">
+                <time class="date-stamp" datetime="2025-09-20">SEP 20</time>
+                <div class="memory-tags">Mom's House<br>Family</div>
+                <p class="memory-preview">"Her lasagna recipe, finally got it right..."</p>
+            </div>
+        </div>
+    </article>
+
+    <!-- 2 months old -->
+    <article class="lemon-slice-container">
+        <div class="lemon-circle lemon-2months">
+            <svg class="lemon-svg" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="48" fill="#F9A825" opacity="0.3"/>
+                <circle cx="50" cy="50" r="40" fill="#FFD54F" opacity="0.25"/>
+                <circle cx="50" cy="50" r="32" fill="#FFF59D" opacity="0.35"/>
+                <circle cx="50" cy="50" r="24" fill="#FFE082" opacity="0.45"/>
+                <line x1="50" y1="50" x2="50" y2="2" stroke="#F57F17" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="88" y2="25" stroke="#F57F17" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="88" y2="75" stroke="#F57F17" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="50" y2="98" stroke="#F57F17" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="12" y2="75" stroke="#F57F17" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="12" y2="25" stroke="#F57F17" stroke-width="1.5" opacity="0.6"/>
+            </svg>
+            <div class="lemon-content">
+                <time class="date-stamp" datetime="2025-08-20">AUG 20</time>
+                <div class="memory-tags">Beach<br>Friends</div>
+                <p class="memory-preview">"We stayed until the stars came out..."</p>
+            </div>
+        </div>
+    </article>
+
+    <!-- 3 months old -->
+    <article class="lemon-slice-container">
+        <div class="lemon-circle lemon-3months">
+            <svg class="lemon-svg" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="48" fill="#F57F17" opacity="0.3"/>
+                <circle cx="50" cy="50" r="40" fill="#FFD54F" opacity="0.2"/>
+                <circle cx="50" cy="50" r="32" fill="#FFE082" opacity="0.3"/>
+                <circle cx="50" cy="50" r="24" fill="#FFD54F" opacity="0.4"/>
+                <line x1="50" y1="50" x2="50" y2="2" stroke="#E65100" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="88" y2="25" stroke="#E65100" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="88" y2="75" stroke="#E65100" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="50" y2="98" stroke="#E65100" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="12" y2="75" stroke="#E65100" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="12" y2="25" stroke="#E65100" stroke-width="1.5" opacity="0.6"/>
+            </svg>
+            <div class="lemon-content">
+                <time class="date-stamp" datetime="2025-07-20">JUL 20</time>
+                <div class="memory-tags">Library<br>Alex</div>
+                <p class="memory-preview">"Found that book we'd been looking for..."</p>
+            </div>
+        </div>
+    </article>
+
+    <!-- 5 months old -->
+    <article class="lemon-slice-container">
+        <div class="lemon-circle lemon-5months">
+            <svg class="lemon-svg" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="48" fill="#E65100" opacity="0.3"/>
+                <circle cx="50" cy="50" r="40" fill="#FF9800" opacity="0.2"/>
+                <circle cx="50" cy="50" r="32" fill="#FFD54F" opacity="0.25"/>
+                <circle cx="50" cy="50" r="24" fill="#FFB74D" opacity="0.35"/>
+                <line x1="50" y1="50" x2="50" y2="2" stroke="#BF360C" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="88" y2="25" stroke="#BF360C" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="88" y2="75" stroke="#BF360C" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="50" y2="98" stroke="#BF360C" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="12" y2="75" stroke="#BF360C" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="12" y2="25" stroke="#BF360C" stroke-width="1.5" opacity="0.6"/>
+            </svg>
+            <div class="lemon-content">
+                <time class="date-stamp" datetime="2025-05-20">MAY 20</time>
+                <div class="memory-tags">Studio<br>Work</div>
+                <p class="memory-preview">"Finally finished that impossible project..."</p>
+            </div>
+        </div>
+    </article>
+
+    <!-- 6+ months old -->
+    <article class="lemon-slice-container">
+        <div class="lemon-circle lemon-6months">
+            <svg class="lemon-svg" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="48" fill="#BF360C" opacity="0.3"/>
+                <circle cx="50" cy="50" r="40" fill="#FF6F00" opacity="0.15"/>
+                <circle cx="50" cy="50" r="32" fill="#FF9800" opacity="0.2"/>
+                <circle cx="50" cy="50" r="24" fill="#FF9800" opacity="0.3"/>
+                <line x1="50" y1="50" x2="50" y2="2" stroke="#8D3F1A" stroke-width="1.5" opacity="0.7"/>
+                <line x1="50" y1="50" x2="88" y2="25" stroke="#8D3F1A" stroke-width="1.5" opacity="0.7"/>
+                <line x1="50" y1="50" x2="88" y2="75" stroke="#8D3F1A" stroke-width="1.5" opacity="0.7"/>
+                <line x1="50" y1="50" x2="50" y2="98" stroke="#8D3F1A" stroke-width="1.5" opacity="0.7"/>
+                <line x1="50" y1="50" x2="12" y2="75" stroke="#8D3F1A" stroke-width="1.5" opacity="0.7"/>
+                <line x1="50" y1="50" x2="12" y2="25" stroke="#8D3F1A" stroke-width="1.5" opacity="0.7"/>
+            </svg>
+            <div class="lemon-content">
+                <time class="date-stamp" datetime="2025-04-20">APR 20</time>
+                <div class="memory-tags">Train Station<br>Grandma</div>
+                <p class="memory-preview">"She waved until I couldn't see her anymore..."</p>
+            </div>
+        </div>
+    </article>
+
+    <!-- Fresh (1 day old) -->
+    <article class="lemon-slice-container">
+        <div class="lemon-circle lemon-fresh-1day">
+            <svg class="lemon-svg" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="48" fill="#FFEB3B" opacity="0.3"/>
+                <circle cx="50" cy="50" r="40" fill="#FFF59D" opacity="0.4"/>
+                <circle cx="50" cy="50" r="32" fill="#FFFDE7" opacity="0.5"/>
+                <circle cx="50" cy="50" r="24" fill="#FFFDE7" opacity="0.6"/>
+                <line x1="50" y1="50" x2="50" y2="2" stroke="#FDD835" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="88" y2="25" stroke="#FDD835" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="88" y2="75" stroke="#FDD835" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="50" y2="98" stroke="#FDD835" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="12" y2="75" stroke="#FDD835" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="12" y2="25" stroke="#FDD835" stroke-width="1.5" opacity="0.6"/>
+            </svg>
+            <div class="lemon-content">
+                <time class="date-stamp" datetime="2025-10-19">OCT 19</time>
+                <div class="memory-tags">Home<br>Cat</div>
+                <p class="memory-preview">"Mr. Whiskers knocked over the plant again..."</p>
+            </div>
+        </div>
+    </article>
+
+    <!-- 1 week old -->
+    <article class="lemon-slice-container">
+        <div class="lemon-circle lemon-1week">
+            <svg class="lemon-svg" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="48" fill="#FDD835" opacity="0.3"/>
+                <circle cx="50" cy="50" r="40" fill="#FFF59D" opacity="0.35"/>
+                <circle cx="50" cy="50" r="32" fill="#FFFDE7" opacity="0.45"/>
+                <circle cx="50" cy="50" r="24" fill="#FFFDE7" opacity="0.55"/>
+                <line x1="50" y1="50" x2="50" y2="2" stroke="#FBC02D" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="88" y2="25" stroke="#FBC02D" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="88" y2="75" stroke="#FBC02D" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="50" y2="98" stroke="#FBC02D" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="12" y2="75" stroke="#FBC02D" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="12" y2="25" stroke="#FBC02D" stroke-width="1.5" opacity="0.6"/>
+            </svg>
+            <div class="lemon-content">
+                <time class="date-stamp" datetime="2025-10-13">OCT 13</time>
+                <div class="memory-tags">Office<br>Team Lunch</div>
+                <p class="memory-preview">"Pizza party turned into karaoke..."</p>
+            </div>
+        </div>
+    </article>
+
+    <!-- 4 months old -->
+    <article class="lemon-slice-container">
+        <div class="lemon-circle lemon-4months">
+            <svg class="lemon-svg" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="48" fill="#F57F17" opacity="0.3"/>
+                <circle cx="50" cy="50" r="40" fill="#FFD54F" opacity="0.2"/>
+                <circle cx="50" cy="50" r="32" fill="#FFE082" opacity="0.3"/>
+                <circle cx="50" cy="50" r="24" fill="#FFD54F" opacity="0.4"/>
+                <line x1="50" y1="50" x2="50" y2="2" stroke="#E65100" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="88" y2="25" stroke="#E65100" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="88" y2="75" stroke="#E65100" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="50" y2="98" stroke="#E65100" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="12" y2="75" stroke="#E65100" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="12" y2="25" stroke="#E65100" stroke-width="1.5" opacity="0.6"/>
+            </svg>
+            <div class="lemon-content">
+                <time class="date-stamp" datetime="2025-06-15">JUN 15</time>
+                <div class="memory-tags">Concert<br>Sarah & Mike</div>
+                <p class="memory-preview">"Best night ever, sang until our voices..."</p>
+            </div>
+        </div>
+    </article>
+
+    <!-- 2.5 months old -->
+    <article class="lemon-slice-container">
+        <div class="lemon-circle lemon-2-5months">
+            <svg class="lemon-svg" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="48" fill="#F9A825" opacity="0.3"/>
+                <circle cx="50" cy="50" r="40" fill="#FFD54F" opacity="0.25"/>
+                <circle cx="50" cy="50" r="32" fill="#FFF59D" opacity="0.35"/>
+                <circle cx="50" cy="50" r="24" fill="#FFE082" opacity="0.45"/>
+                <line x1="50" y1="50" x2="50" y2="2" stroke="#F57F17" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="88" y2="25" stroke="#F57F17" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="88" y2="75" stroke="#F57F17" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="50" y2="98" stroke="#F57F17" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="12" y2="75" stroke="#F57F17" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="12" y2="25" stroke="#F57F17" stroke-width="1.5" opacity="0.6"/>
+            </svg>
+            <div class="lemon-content">
+                <time class="date-stamp" datetime="2025-08-05">AUG 05</time>
+                <div class="memory-tags">Bookstore<br>Jamie</div>
+                <p class="memory-preview">"Found a first edition, couldn't believe it..."</p>
+            </div>
+        </div>
+    </article>
+
+    <!-- 3.5 months old -->
+    <article class="lemon-slice-container">
+        <div class="lemon-circle lemon-3-5months">
+            <svg class="lemon-svg" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="48" fill="#F57F17" opacity="0.3"/>
+                <circle cx="50" cy="50" r="40" fill="#FFD54F" opacity="0.2"/>
+                <circle cx="50" cy="50" r="32" fill="#FFE082" opacity="0.3"/>
+                <circle cx="50" cy="50" r="24" fill="#FFD54F" opacity="0.4"/>
+                <line x1="50" y1="50" x2="50" y2="2" stroke="#E65100" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="88" y2="25" stroke="#E65100" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="88" y2="75" stroke="#E65100" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="50" y2="98" stroke="#E65100" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="12" y2="75" stroke="#E65100" stroke-width="1.5" opacity="0.6"/>
+                <line x1="50" y1="50" x2="12" y2="25" stroke="#E65100" stroke-width="1.5" opacity="0.6"/>
+            </svg>
+            <div class="lemon-content">
+                <time class="date-stamp" datetime="2025-07-05">JUL 05</time>
+                <div class="memory-tags">Rooftop<br>City View</div>
+                <p class="memory-preview">"Fireworks reflected in the windows..."</p>
+            </div>
+        </div>
+    </article>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation (keep as-is) -->
+  <footer class="bottom-nav">
+    <button class="new-memory-btn" onclick="location.href='compose.html'">+ New Memory</button>
+    <button class="view-toggle">⊞ Grid View</button>
+    <span class="stats-label">📊 Stats</span>
+  </footer>
+
+  <!-- Hook to animate freshly saved memory -->
+  <script src="jar.js" defer></script>
+</body>
+</html>
